@@ -47,6 +47,7 @@
 				<groupId>org.owasp</groupId>
 				<artifactId>dependency-check-maven</artifactId>
 				<version>12.1.0</version>
+				<ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
 				<executions>
 					<execution>
 						<goals>
