@@ -53,7 +53,7 @@ pipeline {
                     /kaniko/executor \
                       --context="dir://${WORKSPACE}" \
                       --dockerfile="${WORKSPACE}/Dockerfile" \
-                      --destination="docker.io/DEIN-USERNAME/dso-demo:${BUILD_NUMBER}"
+                      --destination="docker.io/bossmo/dso-demo:${BUILD_NUMBER}"
                 '''
             }
         }
