@@ -1,7 +1,7 @@
 pipeline {
   agent {
     kubernetes {
-        yamlFile 'kaniko-pod.yaml'
+        yamlFile 'build-agent.yaml'
     }
 }
   stages {
