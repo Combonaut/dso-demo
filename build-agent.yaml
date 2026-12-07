@@ -33,6 +33,30 @@ spec:
       command:
         - cat
       tty: true
+    
+    - name: kaniko
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      imagePullPolicy: IfNotPresent
+      env:
+        - name: container
+          value: docker
+      command:
+        - sleep
+      args:
+        - 99d
+      securityContext:
+        privileged: false
+      resources:
+        requests:
+          cpu: "250m"
+          memory: "512Mi"
+        limits:
+          cpu: "1000m"
+          memory: "2Gi"
+      volumeMounts:
+        - name: docker-config
+          mountPath: /kaniko/.docker
+          readOnly: true
   volumes:
     - name: m2
       hostPath:
@@ -43,3 +67,9 @@ spec:
     - name: trivycache
       hostPath:
         path: /tmp/trivycache/
+    - name: docker-config
+      secret:
+        secretName: regcred
+        items:
+          - key: .dockerconfigjson
+            path: config.json
