@@ -1,11 +1,9 @@
 pipeline {
   agent {
     kubernetes {
-      yamlFile 'build-agent.yaml'
-      defaultContainer 'maven'
-      idleMinutes 1
+        yamlFile 'kaniko-pod.yaml'
     }
-  }
+}
   stages {
     stage('Build') {
       parallel {
@@ -47,5 +45,19 @@ pipeline {
         sh "echo done"
       }
     }
+    
+    stage('Build and Publish Image') {
+        steps {
+            container('kaniko') {
+                sh '''#!/busybox/sh
+                    /kaniko/executor \
+                      --context="dir://${WORKSPACE}" \
+                      --dockerfile="${WORKSPACE}/Dockerfile" \
+                      --destination="docker.io/DEIN-USERNAME/dso-demo:${BUILD_NUMBER}"
+                '''
+            }
+        }
+    }
+
   }
 }
